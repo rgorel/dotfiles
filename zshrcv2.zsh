@@ -21,6 +21,7 @@ source $ZSH_CONFIG_DIR/directories.zsh
 source $ZSH_CONFIG_DIR/keybindings.zsh
 source $ZSH_CONFIG_DIR/git-aliases.zsh
 source $ZSH_CONFIG_DIR/pyenv.zsh
+source $ZSH_CONFIG_DIR/yazi.zsh
 
 # --- Prompt (powerlevel10k submodule) ----------------------------------------
 source $ZSH_CONFIG_DIR/powerlevel10k/powerlevel10k.zsh-theme
