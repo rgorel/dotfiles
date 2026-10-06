@@ -141,7 +141,10 @@ require('lazy').setup({
   -- Fuzzy Finder (files, lsp, etc)
   {
     'nvim-telescope/telescope.nvim',
-    branch = '0.1.x',
+    -- Track the rolling `master` branch so Telescope stays compatible with the
+    -- nvim-treesitter `main` branch (the tagged 0.1.x release still calls the
+    -- removed `nvim-treesitter.parsers.ft_to_lang` API in its previewer).
+    branch = 'master',
     dependencies = {
       'nvim-lua/plenary.nvim',
       -- Fuzzy Finder Algorithm which requires local dependencies to be built.
@@ -160,12 +163,33 @@ require('lazy').setup({
   },
 
   {
-    -- Highlight, edit, and navigate code
+    -- Highlight, edit, and navigate code.
+    -- Uses the `main` branch (the `master` branch is now legacy).
     'nvim-treesitter/nvim-treesitter',
-    dependencies = {
-      'nvim-treesitter/nvim-treesitter-textobjects',
-    },
+    branch = 'main',
     build = ':TSUpdate',
+    config = function()
+      local ensure_installed = {
+        'c', 'cpp', 'go', 'lua', 'python', 'rust',
+        'tsx', 'javascript', 'typescript', 'vimdoc', 'vim', 'terraform',
+      }
+
+      -- Install the parsers that are not installed yet.
+      require('nvim-treesitter').install(ensure_installed)
+
+      -- Start Treesitter highlighting for the configured filetypes.
+      -- On the `main` branch highlighting is enabled per buffer with
+      -- `vim.treesitter.start()`, not through a `highlight` option.
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function(args)
+          local ft = args.match
+          local lang = vim.treesitter.language.get_lang(ft)
+          if lang and vim.treesitter.language.add(lang) then
+            vim.treesitter.start(args.buf, lang)
+          end
+        end,
+      })
+    end,
   },
 
   {

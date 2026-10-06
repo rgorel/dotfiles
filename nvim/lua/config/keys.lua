@@ -95,17 +95,22 @@ vim.keymap.set('n', '<leader>sr', require('telescope.builtin').resume, { desc = 
 vim.keymap.set('n', '<leader>\\', require('telescope.builtin').commands, { desc = 'Commands' })
 
 
--- [[ Configure Treesitter ]]
+-- [[ Legacy Treesitter config (kickstart, master branch) ]]
+-- This block is the original kickstart.nvim Treesitter setup for the
+-- nvim-treesitter `master` branch. The `master` branch is now legacy and the
+-- `require('nvim-treesitter.configs').setup{}` API no longer exists on `main`.
+-- It is kept here, commented out, as a reference to revisit later. The new
+-- `main`-compatible setup is below.
 -- See `:help nvim-treesitter`
--- Defer Treesitter setup after first render to improve startup time of 'nvim {filename}'
+--[==[
 vim.defer_fn(function()
   require('nvim-treesitter.configs').setup {
     -- Add languages to be installed here that you want installed for treesitter
     ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'tsx', 'javascript', 'typescript', 'vimdoc', 'vim', 'terraform' },
-  
+
     -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
     auto_install = false,
-  
+
     highlight = { enable = true },
     indent = { enable = false },
     incremental_selection = {
@@ -163,6 +168,7 @@ vim.defer_fn(function()
     },
   }
 end, 0)
+]==]
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous diagnostic message' })
