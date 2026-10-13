@@ -30,7 +30,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 vim.keymap.set('n', '<leader>c', ':CopyFileName<cr>')
 vim.keymap.set('n', '<leader>C', ':CopyFullFileName<cr>')
 
--- [[ Configure Neotree ]]
+-- [[ Configure NvimTree ]]
 vim.keymap.set('n', '<leader>f',':NvimTreeFocus<cr>')
 vim.keymap.set('n', '<leader>ff',':NvimTreeFocus<cr>')
 vim.keymap.set('n', '<leader>fd',':NvimTreeToggle<cr>')

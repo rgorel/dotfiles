@@ -200,7 +200,16 @@ require('lazy').setup({
     config = function ()
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
-      require('nvim-tree').setup()
+      require('nvim-tree').setup({
+        on_attach = function(bufnr)
+          local api = require('nvim-tree.api')
+          -- apply nvim-tree default mappings
+          api.config.mappings.default_on_attach(bufnr)
+          -- remove <C-e> (edit_in_place) so it falls back to the global
+          -- scroll-one-line-down binding
+          vim.keymap.del('n', '<C-e>', { buffer = bufnr })
+        end,
+      })
     end
   },
 
