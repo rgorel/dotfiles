@@ -178,7 +178,15 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 
 -- [[ Configure LSP ]]
 --  This function gets run when an LSP connects to a particular buffer.
-export.on_attach = function(_, bufnr)
+export.on_attach = function(client, bufnr)
+  -- seoul256 does not theme the @lsp.* highlight groups, so terraform-ls
+  -- semantic tokens render with inconsistent colors on top of treesitter.
+  -- Disable semantic tokens for terraform-ls and let treesitter highlight.
+  -- Navigation, hover, rename and other LSP features are not affected.
+  if client and client.name == 'terraformls' then
+    client.server_capabilities.semanticTokensProvider = nil
+  end
+
   -- NOTE: Remember that lua is a real programming language, and as such it is possible
   -- to define small helper and utility functions so you don't have to repeat yourself
   -- many times.
