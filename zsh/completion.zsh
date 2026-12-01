@@ -17,8 +17,11 @@ else
 fi
 unset _zcompdump
 
-# Case-insensitive matching.
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# Matchers are tried in order until one gives a result (same as oh-my-zsh):
+#   1. case-insensitive
+#   2. partial word: "f-b" completes to "foo-bar" (split at . _ -)
+#   3. substring: "bar" completes to "foo-bar"
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 # Arrow-key selectable menu.
 zstyle ':completion:*' menu select
 # Color the completion menu like ls.
