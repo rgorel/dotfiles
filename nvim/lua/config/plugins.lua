@@ -11,6 +11,8 @@ require('lazy').setup({
       end
   },
 
+  'sindrets/diffview.nvim',
+
   -- Detect tabstop and shiftwidth automatically
   'tpope/vim-sleuth',
 
